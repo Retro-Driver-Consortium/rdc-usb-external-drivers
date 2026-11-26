@@ -1,0 +1,7 @@
+# Every file is stored byte for byte: the drivers and INFs must hash as listed in SHA256.TXT.
+* -text
+# This repository's own text files use CRLF line endings.
+README.md text eol=crlf
+NOTICE.md text eol=crlf
+SHA256.TXT text eol=crlf
+check-sha.ps1 text eol=crlf
