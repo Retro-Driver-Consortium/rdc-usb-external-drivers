@@ -21,6 +21,7 @@ the box; the brand on the dongle often differs from the chip inside.
 
 | Device | Chip / model | 98 SE | ME | 2000 | XP | XP x64 | Vista | 7 |
 |---|---|---|---|---|---|---|---|---|
+| USB storage (Bulk-Only) on Windows 98 SE | NUSB 3.3's storage files (Microsoft's, from Windows Millennium) | Yes | - | - | - | - | - | - |
 | USB 2.0 Ethernet adapter | ASIX AX88772, AX88772A | Yes | Yes | Yes | Yes | Yes | Yes (32/64-bit) | Yes (32/64-bit) |
 | USB 2.0 Ethernet adapter | ASIX AX88772B, AX88772C | - | - | Yes | Yes | Yes | Yes (32/64-bit) | Yes (32/64-bit) |
 | USB 2.0 Gigabit Ethernet adapter | ASIX AX88178 | Yes | Yes | Yes | Yes | Yes | Yes (32/64-bit) | Yes (32/64-bit) |
@@ -427,10 +428,30 @@ and 7 have a CCID driver of their own. Install by plugging the reader in;
 when Windows asks for a driver, point it at `smartcard\usbccid\w2k-xp\`.
 `smartcard\usbccid\wxp\` is for ICCD tokens on XP.
 
+## `storage/` - USB storage on Windows 98 SE (NUSB 3.3)
+
+`storage/nusb33/w98se/` holds the seven Windows 98 SE USB storage files of
+Maximus Decim's Native USB package 3.3 ("NUSB 3.3", English), byte for byte:
+`USBSTOR.SYS`, `USBSTOR.INF`, `USBNTMAP.SYS`, `USBNTMAP.INF`,
+`USBMPHLP.PDR`, `USBAUTH.SYS` and `USBU2A.SYS`. Six are Microsoft's, from
+Windows Millennium (the two INFs as NUSB's author edited them); the seventh
+is a third party's. They are not a device maker's driver: they are the
+storage layer xHCI98's download carried in its `NUSB33\W98SE\` folder,
+kept here in case an rdc-usb release needs them (for example as a Windows
+98 SE control or fallback beside rdc-usb's own storage stack). No rdc-usb
+release carries them yet.
+
+They are for Windows 98 SE only (NUSB's own readme: "Only for Windows 98SE
+English"). Windows ME has these files itself. Point Update Driver at the
+folder for a USB storage device, or install NUSB 3.3 itself. See
+[NOTICE.md](NOTICE.md), `storage/`, for whose they are and where they came
+from: no licence to redistribute them has been found, and they are carried
+at the owner's own risk.
+
 ## Licence
 
-The drivers in `audio/`, `ethernet/`, `hid/`, `serial/`, `smartcard/` and
-`wifi/` are their makers' (or authors') own files, not this repository's
+The drivers in `audio/`, `ethernet/`, `hid/`, `serial/`, `smartcard/`,
+`storage/` and `wifi/` are their makers' (or authors') own files, not this repository's
 to license. See [NOTICE.md](NOTICE.md) for who owns each one and where it
 came from. `README.md`, `NOTICE.md`, `SHA256.TXT` and `check-sha.ps1` are
 this repository's own files, released under CC0 1.0 (public domain
